@@ -1,0 +1,25 @@
+{
+  "name": "agent-mail-mcp",
+  "description": "Open MCP server for AI agents that need to send physical mail through PostalForm hosted checkout, MPP, or x402.",
+  "repository": "https://github.com/postalform/agent-mail-mcp",
+  "homepage": "https://postalform.com/developers",
+  "documentation": "https://postalform.com/agents",
+  "server": {
+    "command": "npx",
+    "args": [
+      "-y",
+      "@postalform/agent-mail-mcp"
+    ],
+    "transport": "stdio"
+  },
+  "remote": {
+    "type": "streamable-http",
+    "url": "https://postalform.com/mcp"
+  },
+  "sourceOfTruth": {
+    "mcpRegistryManifest": "https://postalform.com/.well-known/mcp/server.json",
+    "mcpServerCard": "https://postalform.com/.well-known/mcp/server-card.json",
+    "x402Discovery": "https://postalform.com/.well-known/x402"
+  }
+}
+

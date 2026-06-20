@@ -1,0 +1,39 @@
+{
+  "name": "PostalForm Agent Mail",
+  "slug": "postalform-agent-mail",
+  "description": "Send physical mail from an AI agent. An open MCP server for agent-payable mail with reviewable print-and-mail drafts, hosted checkout, fulfillment status checks, and approved MPP/x402 machine-payment mail orders.",
+  "categories": [
+    "mcp-server",
+    "ai-agent-tool",
+    "agentic-commerce",
+    "x402",
+    "mpp",
+    "physical-mail-api",
+    "direct-mail-api",
+    "hosted-checkout"
+  ],
+  "homepage": "https://postalform.com",
+  "repository": "https://github.com/postalform/agent-mail-mcp",
+  "canonical": {
+    "mcpEndpoint": "https://postalform.com/mcp",
+    "developerDocs": "https://postalform.com/developers",
+    "agentGuide": "https://postalform.com/agents",
+    "openapi": "https://postalform.com/openapi.json",
+    "mcpRegistryManifest": "https://postalform.com/.well-known/mcp/server.json",
+    "mcpServerCard": "https://postalform.com/.well-known/mcp/server-card.json",
+    "a2aAgentCard": "https://postalform.com/.well-known/agent-card.json",
+    "x402Discovery": "https://postalform.com/.well-known/x402",
+    "llms": "https://postalform.com/llms.txt"
+  },
+  "transport": {
+    "type": "streamable-http",
+    "url": "https://postalform.com/mcp"
+  },
+  "defaultFlow": "Create an unpaid draft and return hosted checkout for human review.",
+  "machinePaymentFlows": [
+    "x402",
+    "MPP"
+  ],
+  "sideEffectBoundary": "Draft tools do not print or mail until checkout is paid. Machine-payment retries create paid orders only after explicit owner-approved MPP or x402 payment.",
+  "lastChecked": "2026-06-20"
+}

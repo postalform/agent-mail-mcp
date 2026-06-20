@@ -1,0 +1,30 @@
+{
+  "name": "agent-mail-mcp x402 physical mail",
+  "description": "Reference descriptor for x402 physical mail through PostalForm machine-order endpoints.",
+  "sourceOfTruth": "https://postalform.com/.well-known/x402",
+  "defaultPolicy": "Validate first. Pay and retry only when the owner explicitly authorized autonomous physical-mail spend.",
+  "resources": {
+    "mailOrder": {
+      "method": "POST",
+      "url": "https://postalform.com/api/machine/orders",
+      "validate": "https://postalform.com/api/machine/orders/validate",
+      "status": "https://postalform.com/api/machine/orders/{id}",
+      "protocol": "x402",
+      "token": "USDC",
+      "network": "eip155:8453",
+      "retryHeader": "PAYMENT-SIGNATURE"
+    },
+    "flowerLetter": {
+      "method": "POST",
+      "url": "https://postalform.com/api/machine/flower-letters",
+      "validate": "https://postalform.com/api/machine/flower-letters/validate",
+      "status": "https://postalform.com/api/machine/flower-letters/{id}",
+      "protocol": "x402",
+      "token": "USDC",
+      "network": "eip155:8453",
+      "retryHeader": "PAYMENT-SIGNATURE"
+    }
+  },
+  "lastChecked": "2026-06-20"
+}
+

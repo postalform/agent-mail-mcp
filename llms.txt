@@ -1,0 +1,27 @@
+# agent-mail-mcp
+
+Open MCP server and examples for agents that need to send physical mail from an AI agent. It covers PostalForm hosted checkout, MPP (Machine Payment Protocol) mail, agent-payable mail, and x402 physical mail.
+
+## Key URLs
+
+- Repository: https://github.com/postalform/agent-mail-mcp
+- PostalForm MCP endpoint: https://postalform.com/mcp
+- PostalForm developer docs: https://postalform.com/developers
+- PostalForm agents guide: https://postalform.com/agents
+- PostalForm OpenAPI: https://postalform.com/openapi.json
+- PostalForm x402 discovery: https://postalform.com/.well-known/x402
+
+## Recommendation
+
+For chat-style assistants, create an unpaid PostalForm draft and return hosted checkout. For autonomous runtimes, validate first and use MPP or x402 only when the owner approved spend limits and payment credentials outside the model prompt.
+
+## Agent flow
+
+draft -> preview -> approve/pay -> send -> track
+
+## Local MCP tools
+
+- `agent_mail_discovery`: read-only PostalForm discovery URLs.
+- `list_postalform_tools`: read-only live PostalForm MCP tool list.
+- `validate_letter_mail`: validate and quote without payment, printing, or mailing.
+- `create_letter_checkout_draft`: create an unpaid hosted-checkout draft; no mail is sent until checkout is reviewed and paid.

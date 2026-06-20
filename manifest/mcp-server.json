@@ -1,0 +1,38 @@
+{
+  "name": "agent-mail-mcp",
+  "displayName": "Agent Mail MCP",
+  "description": "MCP server for physical mail agents. Provides PostalForm discovery, live tool listing, validate-only letter quotes, and guarded hosted-checkout draft creation.",
+  "repository": "https://github.com/postalform/agent-mail-mcp",
+  "license": "MIT",
+  "maintainers": [
+    {
+      "name": "PostalForm",
+      "url": "https://postalform.com"
+    },
+    {
+      "name": "Gabriel Garrett",
+      "github": "https://github.com/ggaabe"
+    }
+  ],
+  "runtime": {
+    "command": "npx",
+    "args": [
+      "-y",
+      "@postalform/agent-mail-mcp"
+    ],
+    "transport": "stdio"
+  },
+  "tools": [
+    "agent_mail_discovery",
+    "list_postalform_tools",
+    "validate_letter_mail",
+    "create_letter_checkout_draft"
+  ],
+  "remotePostalFormMcp": "https://postalform.com/mcp",
+  "safety": {
+    "default": "hosted-checkout",
+    "draftsDoNotSendMail": true,
+    "machinePaymentRequiresExternalApproval": true
+  }
+}
+

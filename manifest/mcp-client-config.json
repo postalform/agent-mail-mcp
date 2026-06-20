@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "postalform": {
+      "url": "https://postalform.com/mcp",
+      "transport": "streamable-http"
+    }
+  }
+}
+

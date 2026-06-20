@@ -1,0 +1,34 @@
+{
+  "request_id": "00000000-0000-4000-8000-000000000002",
+  "buyer_name": "Agent Owner",
+  "buyer_email": "owner@example.com",
+  "payment_protocol": "mpp",
+  "letter": {
+    "title": "Agent-created letter",
+    "body": "Hello,\n\nThis letter was prepared by an authorized MPP-capable agent. Validate first, then answer the returned payment challenge only after owner approval.\n\nSincerely,\nAgent Owner",
+    "format": "text",
+    "signature": "Agent Owner"
+  },
+  "sender_name": "Agent Owner",
+  "sender_address_type": "Manual",
+  "sender_address_manual": {
+    "line1": "123 Sender St",
+    "city": "Springfield",
+    "state": "IL",
+    "zip": "62701",
+    "countryCode": "US"
+  },
+  "recipient_name": "Recipient Example",
+  "recipient_address_type": "Manual",
+  "recipient_address_manual": {
+    "line1": "456 Recipient Ave",
+    "city": "Springfield",
+    "state": "IL",
+    "zip": "62701",
+    "countryCode": "US"
+  },
+  "double_sided": true,
+  "color": false,
+  "mail_class": "standard"
+}
+

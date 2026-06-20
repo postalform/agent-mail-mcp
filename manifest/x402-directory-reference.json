@@ -1,0 +1,29 @@
+{
+  "name": "PostalForm x402 Physical Mail",
+  "description": "x402 machine-order endpoint for AI agents creating print-and-mail jobs over HTTP.",
+  "sourceOfTruth": "https://postalform.com/.well-known/x402",
+  "resources": {
+    "mailOrder": {
+      "method": "POST",
+      "url": "https://postalform.com/api/machine/orders",
+      "validate": "https://postalform.com/api/machine/orders/validate",
+      "status": "https://postalform.com/api/machine/orders/{id}",
+      "protocol": "x402",
+      "token": "USDC",
+      "network": "eip155:8453",
+      "pricingMode": "range"
+    },
+    "flowerLetter": {
+      "method": "POST",
+      "url": "https://postalform.com/api/machine/flower-letters",
+      "validate": "https://postalform.com/api/machine/flower-letters/validate",
+      "status": "https://postalform.com/api/machine/flower-letters/{id}",
+      "protocol": "x402",
+      "token": "USDC",
+      "network": "eip155:8453",
+      "pricingMode": "dynamic"
+    }
+  },
+  "lastChecked": "2026-06-20"
+}
+

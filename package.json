@@ -1,0 +1,64 @@
+{
+  "name": "@postalform/agent-mail-mcp",
+  "version": "0.1.0",
+  "description": "Send physical mail from an AI agent with an open MCP server for PostalForm hosted checkout, MPP, and x402 physical mail.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/postalform/agent-mail-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/postalform/agent-mail-mcp/issues"
+  },
+  "homepage": "https://github.com/postalform/agent-mail-mcp#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    ".well-known/",
+    "docs/",
+    "examples/",
+    "manifest/",
+    "scripts/",
+    "src/",
+    "AGENTS.md",
+    "CODE_OF_CONDUCT.md",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "README.md",
+    "SECURITY.md",
+    "llms.txt"
+  ],
+  "bin": {
+    "agent-mail-mcp": "src/server.mjs"
+  },
+  "keywords": [
+    "ai-agents",
+    "agentic-commerce",
+    "mcp",
+    "model-context-protocol",
+    "x402",
+    "mpp",
+    "physical-mail",
+    "direct-mail-api",
+    "postal-mail",
+    "hosted-checkout"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check": "npm run check:discovery && npm run check:manifests",
+    "check:discovery": "node scripts/check-live-discovery.mjs",
+    "check:manifests": "node scripts/check-manifests.mjs",
+    "server": "node src/server.mjs",
+    "mcp:list-tools": "node examples/mcp-list-tools.mjs",
+    "mcp:create-letter-draft": "node examples/02-send-a-letter/create-letter-draft.mjs",
+    "rest:validate-letter": "node examples/03-x402-paywalled-send/validate-letter.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.17.0",
+    "zod": "^4.4.3"
+  }
+}

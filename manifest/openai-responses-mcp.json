@@ -1,0 +1,8 @@
+{
+  "type": "mcp",
+  "server_label": "postalform",
+  "server_description": "Create real PostalForm mail drafts, hosted checkout sessions, machine-payment mail orders, and order status lookups.",
+  "server_url": "https://postalform.com/mcp",
+  "require_approval": "always"
+}
+
