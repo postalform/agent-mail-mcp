@@ -1,32 +1,29 @@
 # agent-mail-mcp - Send physical mail from an AI agent
 
-An open MCP server for physical mail. Use PostalForm to create reviewable mail drafts, hosted checkout sessions, validate-only quotes, and explicitly approved agent-payable mail through MPP (Machine Payment Protocol) or x402 physical mail.
+PostalForm lets an assistant turn a PDF or letter into physical mail. The assistant prepares a draft and shares a hosted checkout link. The sender reviews the document, addresses, mailing service, and price before approving payment.
 
-This repo is the reference implementation and example pack for terms like "send physical mail from an AI agent", "MCP server for physical mail", "agent-payable mail", "x402 physical mail", "pay for mail with x402", and "MPP mail".
+## Connect to the hosted MCP server
 
-## Quick Start
-
-Run the local stdio MCP server:
+Add `https://postalform.com/mcp` as a **Streamable HTTP** server in your MCP client. No local installation is required. For example, in Claude Code, run the following command.
 
 ```bash
-npm install
+claude mcp add --transport http postalform https://postalform.com/mcp
+```
+
+To check the connection, ask your assistant to list the available PostalForm tools. This reads the tool catalog without uploading a document or creating an order. For OpenAI Responses API clients, see the [remote MCP configuration example](examples/05-openai-responses-mcp).
+
+When the sender is ready, ask for approval to share their document and addresses, then use `postalform.create_letter_order_draft` for letter text or `postalform.create_order_draft` for a PDF. Share the returned `checkout_url` so the sender can review and pay. The draft stays unpaid until the sender completes checkout.
+
+## Run the optional local adapter
+
+Use the stdio adapter for a local client that needs the four tools below. With Node.js 20 or newer installed, run the following commands from a clone of this repository.
+
+```bash
+npm ci
 npm run server
 ```
 
-Or configure an MCP client to run it from npm after publication:
-
-```json
-{
-  "mcpServers": {
-    "agent-mail": {
-      "command": "npx",
-      "args": ["-y", "@postalform/agent-mail-mcp"]
-    }
-  }
-}
-```
-
-The local server exposes safe agent-mail tools:
+Configure a stdio client with `node` as the command and the absolute path to this checkout's `src/server.mjs` as its argument.
 
 | Tool | Purpose | Side effect |
 | --- | --- | --- |
@@ -35,21 +32,7 @@ The local server exposes safe agent-mail tools:
 | `validate_letter_mail` | Validates and quotes a letter machine-order payload | No payment, printing, or mailing |
 | `create_letter_checkout_draft` | Creates an unpaid hosted-checkout draft | No mail is sent until checkout is reviewed and paid |
 
-## Remote PostalForm MCP
-
-If your client supports remote streamable HTTP MCP servers, you can connect directly:
-
-```text
-https://postalform.com/mcp
-```
-
-For most agents, the default pattern should be:
-
-```text
-draft -> preview -> approve/pay -> send -> track
-```
-
-Hosted checkout is the safer default for chat-style assistants because the owner reviews the PDF, sender, recipient, mailing options, and price before PostalForm prints or posts real mail. The local `confirm_create_unpaid_draft` flag is a soft client-side guard for creating an unpaid draft, not proof of human payment approval.
+The local `confirm_create_unpaid_draft` flag permits creating a draft. Payment requires separate approval.
 
 ## Validate Before Paying
 
