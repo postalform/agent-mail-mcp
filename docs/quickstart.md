@@ -22,7 +22,7 @@ Clients that support remote streamable HTTP MCP can connect directly to PostalFo
 https://postalform.com/mcp
 ```
 
-Use remote MCP when you want the full live PostalForm tool set. Use this local repo server when you want a small, safety-focused agent-mail adapter.
+Use remote MCP when you want PostalForm's live draft, form, address, and status tools. This address returns a checkout link; `https://postalform.com/mcp/payments` adds the tools that take payment and send bulk mail. Use this local repo server when you want a small, safety-focused agent-mail adapter.
 
 ## No-send validation
 

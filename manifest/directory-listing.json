@@ -16,6 +16,7 @@
   "repository": "https://github.com/postalform/agent-mail-mcp",
   "canonical": {
     "mcpEndpoint": "https://postalform.com/mcp",
+    "mcpPaymentsEndpoint": "https://postalform.com/mcp/payments",
     "developerDocs": "https://postalform.com/developers",
     "agentGuide": "https://postalform.com/agents",
     "openapi": "https://postalform.com/openapi.json",
@@ -35,5 +36,5 @@
     "MPP"
   ],
   "sideEffectBoundary": "Draft tools do not print or mail until checkout is paid. Machine-payment retries create paid orders only after explicit owner-approved MPP or x402 payment.",
-  "lastChecked": "2026-06-20"
+  "lastChecked": "2026-12-26"
 }

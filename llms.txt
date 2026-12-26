@@ -6,6 +6,7 @@ Open MCP server and examples for agents that need to send physical mail from an 
 
 - Repository: https://github.com/postalform/agent-mail-mcp
 - PostalForm MCP endpoint: https://postalform.com/mcp
+- PostalForm MCP endpoint with payment tools: https://postalform.com/mcp/payments
 - PostalForm developer docs: https://postalform.com/developers
 - PostalForm agents guide: https://postalform.com/agents
 - PostalForm OpenAPI: https://postalform.com/openapi.json

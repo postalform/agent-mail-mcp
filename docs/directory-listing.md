@@ -27,11 +27,14 @@ PostalForm lets AI agents prepare real postal mail from PDFs, text, HTML, Markdo
 
 ## URLs
 
+The MCP endpoint returns a checkout link and cannot take payment. For a directory of x402, MPP, or other agent-payable services, list the endpoint with payment tools.
+
 | Field | URL |
 | --- | --- |
 | Homepage | `https://postalform.com` |
 | GitHub | `https://github.com/postalform/agent-mail-mcp` |
 | MCP endpoint | `https://postalform.com/mcp` |
+| MCP endpoint with payment tools | `https://postalform.com/mcp/payments` |
 | Developer docs | `https://postalform.com/developers` |
 | Agent guide | `https://postalform.com/agents` |
 | OpenAPI | `https://postalform.com/openapi.json` |

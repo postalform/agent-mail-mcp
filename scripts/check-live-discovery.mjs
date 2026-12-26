@@ -49,9 +49,16 @@ const REQUIRED_ENDPOINTS = [
 ]
 
 const REQUIRED_MCP_TOOLS = [
-  'postalform.create_letter_order_draft',
-  'postalform.create_machine_order',
-  'postalform.get_order_status',
+  {
+    label: 'MCP tools',
+    url: 'https://postalform.com/mcp',
+    tools: ['postalform.create_letter_order_draft', 'postalform.get_order_status'],
+  },
+  {
+    label: 'MCP payment tools',
+    url: 'https://postalform.com/mcp/payments',
+    tools: ['postalform.create_machine_order', 'postalform.pay_order', 'complete_checkout'],
+  },
 ]
 
 const failures = []
@@ -77,31 +84,30 @@ for (const endpoint of REQUIRED_ENDPOINTS) {
   }
 }
 
-const client = new Client({
-  name: 'agent-mail-mcp-discovery-check',
-  version: '0.1.0',
-})
+for (const { label, url, tools } of REQUIRED_MCP_TOOLS) {
+  const client = new Client({
+    name: 'agent-mail-mcp-discovery-check',
+    version: '0.1.0',
+  })
 
-try {
-  const transport = new StreamableHTTPClientTransport(new URL('https://postalform.com/mcp'))
-  await client.connect(transport)
-  const result = await client.listTools()
-  const toolNames = new Set((result.tools || []).map((tool) => tool.name))
+  try {
+    const transport = new StreamableHTTPClientTransport(new URL(url))
+    await client.connect(transport)
+    const result = await client.listTools()
+    const toolNames = new Set((result.tools || []).map((tool) => tool.name))
+    const missing = tools.filter((toolName) => !toolNames.has(toolName))
 
-  for (const toolName of REQUIRED_MCP_TOOLS) {
-    if (!toolNames.has(toolName)) {
-      failures.push(`PostalForm MCP tool missing: ${toolName}`)
+    if (missing.length) {
+      failures.push(`${label}: ${url} is missing ${missing.join(', ')}`)
+    } else {
+      console.log(`ok - ${label}`)
     }
-  }
-
-  if (REQUIRED_MCP_TOOLS.every((toolName) => toolNames.has(toolName))) {
-    console.log('ok - required PostalForm MCP tools')
-  }
-} catch (error) {
-  failures.push(`PostalForm MCP tools: ${error.message}`)
-} finally {
-  if (typeof client.close === 'function') {
-    await client.close()
+  } catch (error) {
+    failures.push(`${label}: ${url}: ${error.message}`)
+  } finally {
+    if (typeof client.close === 'function') {
+      await client.close()
+    }
   }
 }
 

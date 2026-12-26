@@ -4,6 +4,8 @@ PostalForm supports direct machine-payment flows for agents that need to create 
 
 Use these flows only with explicit owner approval and spend controls.
 
+The steps below use the REST API. To pay through MCP instead, connect to `https://postalform.com/mcp/payments` and see [MCP Client Setup](mcp-client-setup.md).
+
 ## x402
 
 Canonical discovery:
