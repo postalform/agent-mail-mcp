@@ -59,7 +59,7 @@ Validate a machine-order payload without sending mail:
 POSTALFORM_VALIDATE_EXAMPLE=1 npm run rest:validate-letter
 ```
 
-Direct MPP (Machine Payment Protocol) or x402 machine payment should only be used when the runtime already has explicit owner approval, a spend limit, and retry-safe request IDs.
+Direct MPP (Machine Payment Protocol) or x402 machine payment should only be used when the runtime already has explicit owner approval, a spend limit, and retry-safe request IDs. MCP clients that pay this way connect to `https://postalform.com/mcp/payments`; `https://postalform.com/mcp` returns a checkout link and cannot take payment.
 
 ## Examples
 
@@ -78,6 +78,7 @@ Canonical PostalForm URLs:
 | Field | URL |
 | --- | --- |
 | MCP endpoint | `https://postalform.com/mcp` |
+| MCP endpoint with payment tools | `https://postalform.com/mcp/payments` |
 | Developer docs | `https://postalform.com/developers` |
 | Agent guide | `https://postalform.com/agents` |
 | OpenAPI | `https://postalform.com/openapi.json` |
@@ -102,6 +103,7 @@ npm run check:discovery
 | [manifest/mcp-server.json](manifest/mcp-server.json) | Directory-ready local MCP server descriptor |
 | [manifest/x402-payment.json](manifest/x402-payment.json) | x402 physical mail payment descriptor |
 | [docs/quickstart.md](docs/quickstart.md) | First-run guide |
+| [docs/mcp-client-setup.md](docs/mcp-client-setup.md) | Client setup, and which tools are at each MCP address |
 | [docs/tools-reference.md](docs/tools-reference.md) | Tool behavior and side-effect reference |
 | [docs/machine-payments.md](docs/machine-payments.md) | MPP and x402 guidance |
 | [docs/compliance.md](docs/compliance.md) | Abuse, privacy, and approval guidance |

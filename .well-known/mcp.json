@@ -16,6 +16,10 @@
     "type": "streamable-http",
     "url": "https://postalform.com/mcp"
   },
+  "remotePayments": {
+    "type": "streamable-http",
+    "url": "https://postalform.com/mcp/payments"
+  },
   "sourceOfTruth": {
     "mcpRegistryManifest": "https://postalform.com/.well-known/mcp/server.json",
     "mcpServerCard": "https://postalform.com/.well-known/mcp/server-card.json",

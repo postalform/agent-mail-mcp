@@ -14,6 +14,7 @@ Use this repository as a safe integration guide for PostalForm agent mail.
 ## Canonical endpoints
 
 - MCP: `https://postalform.com/mcp`
+- MCP with payment tools: `https://postalform.com/mcp/payments`
 - Developer docs: `https://postalform.com/developers`
 - Agent guide: `https://postalform.com/agents`
 - OpenAPI: `https://postalform.com/openapi.json`

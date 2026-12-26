@@ -5,6 +5,7 @@
 Returns canonical PostalForm URLs for agent discovery:
 
 - MCP endpoint
+- MCP endpoint with payment tools
 - Developer docs
 - Agent guide
 - OpenAPI
@@ -18,7 +19,7 @@ Side effect: read-only.
 
 ## `list_postalform_tools`
 
-Connects to `https://postalform.com/mcp` and lists the live PostalForm MCP tools.
+Connects to `https://postalform.com/mcp` and lists its live tools. The tools that take payment are at `https://postalform.com/mcp/payments` and are not listed.
 
 Side effect: read-only.
 

@@ -102,6 +102,7 @@ server.registerTool(
       product: 'PostalForm',
       defaultFlow: 'Use MCP draft tools and hosted checkout for human review.',
       mcpEndpoint: POSTALFORM_MCP_URL,
+      mcpPaymentsEndpoint: `${POSTALFORM_BASE_URL}/mcp/payments`,
       developerDocs: `${POSTALFORM_BASE_URL}/developers`,
       agentGuide: `${POSTALFORM_BASE_URL}/agents`,
       openapi: `${POSTALFORM_BASE_URL}/openapi.json`,
